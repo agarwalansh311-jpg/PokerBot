@@ -170,6 +170,7 @@ bool play() {
                 p.chips=0;
             }
         }
+        char last_last_choice=last_choice;
         last_choice=choose(last_choice);
         if (last_choice==0) {
             p.chips+=pot;
@@ -200,6 +201,42 @@ bool play() {
                 call_cost=chips;
                 pot+=chips;
                 chips=0;
+            }
+        }
+        while (last_choice<0 || last_choice>2) {
+            cout << "I think you made a typo\n";
+            system("pause");
+            last_choice=choose(last_last_choice);
+            if (last_choice==0) {
+                p.chips+=pot;
+                last_choice=0;
+                deal();
+                hands++;
+                continue;
+            }
+            if (last_choice==1) {
+                if (chips>call_cost) {
+                    chips-=call_cost;
+                    pot+=call_cost;
+                    call_cost=0;
+                } else {
+                    p.chips+=pot;
+                    last_choice=0;
+                    deal();
+                    hands++;
+                    continue;
+                }
+            }
+            if (last_choice==2) {
+                if (chips>1000) {
+                    call_cost=1000;
+                    chips-=call_cost;
+                    pot+=call_cost;
+                } else {
+                    call_cost=chips;
+                    pot+=chips;
+                    chips=0;
+                }
             }
         }
         revealed++;
