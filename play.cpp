@@ -17,19 +17,20 @@ void table(card t[], int len) {
     }
 }
 char choose(char last_choice) {
+    system("cls");
     char choice=0;
-    cout << "pot is: " << pot << endl;
+    cout << "pot is: " << "\033[93m" << pot << "\033[0m" << endl;
     cout << "bot had played: " << (int)last_choice << " (0=fold, 1=check/call, 2=raise)" << endl;
-    cout << "cost to call is: " << call_cost << endl;
-    cout << "bot has: " << p.chips << endl;
-    cout << "you have: " << chips << endl;
+    cout << "cost to call is: " << "\033[93m" << call_cost << "\033[0m" << endl;
+    cout << "bot has: " << "\033[93m" << p.chips << "\033[0m" << endl;
+    cout << "you have: " << "\033[93m" << chips << "\033[0m" << endl;
     cout << "your hand: ";
     for (int i=0;i<2;i++) {
-        cout << values[cards[i].value] << suits[cards[i].suit] << " ";
+        cout << values[cards[i].value] << (cards[i].suit>=2?"\033[91m":"\033[96m") << suits[cards[i].suit] << "\033[0m" << " ";
     }
     cout << "\n";
     for (int i=0;i<revealed;i++) {
-        cout << values[table_cards[i].value] << suits[table_cards[i].suit] << " ";
+        cout << values[table_cards[i].value] << (table_cards[i].suit>=2?"\033[91m":"\033[96m") << suits[table_cards[i].suit] << "\033[0m" << " ";
     }
     cout << "\n";
     cout << "please enter your decision (0=fold, 1=check/call, 2=raise): ";
@@ -90,7 +91,7 @@ bool play() {
         if (revealed>5) {
             cout << "bot had: ";
             for (int i=0;i<2;i++) {
-                cout << values[p.cards[i].value] << suits[p.cards[i].suit] << " ";
+                cout << values[p.cards[i].value] << (p.cards[i].suit>=2?"\033[91m":"\033[96m") << suits[p.cards[i].suit] << "\033[0m" << " ";
             }
             cout << "\n";
             if (p.hand_strength>hand_strength) {
@@ -113,6 +114,8 @@ bool play() {
                 deal();
                 hands++;
             }
+            cout << "\n";
+            system("pause");
             continue;
         }
         card usable_table[revealed];
@@ -123,7 +126,13 @@ bool play() {
         table(usable_table, revealed);
         last_choice=p.choose(last_choice*40, pot, call_cost, chips, (revealed-3)*40);
         if (last_choice==0) {
-            cout << "bot folded: \n";
+            cout << "bot folded\n";
+            cout << "bot had: ";
+            for (int i=0;i<2;i++) {
+                cout << values[p.cards[i].value] << (p.cards[i].suit>=2?"\033[91m":"\033[96m") << suits[p.cards[i].suit] << "\033[0m" << " ";
+            }
+            cout << "\n";
+            system("pause");
             chips+=pot;
             last_choice=0;
             deal();
@@ -136,6 +145,13 @@ bool play() {
                 pot+=call_cost;
                 call_cost=0;
             } else {
+                cout << "bot folded\n";
+                cout << "bot had: ";
+                for (int i=0;i<2;i++) {
+                    cout << values[p.cards[i].value] << (p.cards[i].suit>=2?"\033[91m":"\033[96m") << suits[p.cards[i].suit] << "\033[0m" << " ";
+                }
+                cout << "\n";
+                system("pause");
                 chips+=pot;
                 last_choice=0;
                 deal();
@@ -196,9 +212,13 @@ int main() {
         p.weight[i]=weights[i];
     }
     SetConsoleOutputCP(65001);
+    HANDLE hout=GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dw=0;
+    GetConsoleMode(hout, &dw);
+    SetConsoleMode(hout, dw | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
     srand(time(nullptr));
     bool winner=play();
-    if (winner) cout << "better luck next time!";
-    else cout << "congrats!";
+    if (winner) cout << "\033[91m" << "better luck next time!" << "\033[0m" << endl;
+    else cout << "\033[93m" << "congrats!" << "\033[0m" << endl;
     system("pause");
 }
