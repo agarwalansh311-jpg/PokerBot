@@ -6,4 +6,5 @@ winner.txt is the weights that my run has provided, feel free to overwrite it on
 read trainer.cpp for source code (for how I trained the bot), run trainer.exe to train.
 read play.cpp for source code (for how it plays you), run play.exe to play.
 poker.h is a custom header file for storing the class and functions to make the other files less crowded.
+warnings can be ignored they cannot realistically happen is code as the maximum call_cost is 1000, an input of 5, chips has a maximum of 20,000, an input of 100, and same for pot.
 Have fun!
