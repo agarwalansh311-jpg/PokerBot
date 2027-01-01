@@ -1,3 +1,6 @@
+# screenshot of code
+![](<Screenshot 2026-12-21 164635.png>)
+
 # details of the neural network
 This is a code to train an AI to play poker.
 It has 7 input neurons, 16 neurons in its first hidden layer and 8 neurons in its second hidden layer, and 3 neurons for the 3 outputs (fold, call, and raise) with the weights being 291 bytes.
@@ -17,5 +20,7 @@ warnings can be ignored they cannot realistically happen in code as the maximum 
 
 As of now, the code only supports single player (one person vs AI). If you find any issues in the card evaluation logic, please make a commit to the code or post the issue onto Github.
 
+# AI usage
+Assistance with the windows libraries
 
 ## Have fun!
